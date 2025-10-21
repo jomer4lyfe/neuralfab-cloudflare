@@ -27,7 +27,12 @@ export default {
     const url = new URL(request.url);
 
     // Handle static assets (frontend)
-    if (url.pathname === "/" || !url.pathname.startsWith("/api/")) {
+    if (!url.pathname.startsWith("/api/")) {
+      // If root is requested, serve the login page instead of index
+      if (url.pathname === "/" || url.pathname === "") {
+        const loginReq = new Request(new URL("/login.html", request.url).toString(), request);
+        return env.ASSETS.fetch(loginReq);
+      }
       return env.ASSETS.fetch(request);
     }
 

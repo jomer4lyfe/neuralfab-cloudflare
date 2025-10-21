@@ -10,6 +10,10 @@ export interface Env {
   // Added from the secrets store on Cloudflare dashboard
   GATEWAY_ID: string;
   LLM_CHAT_APP: string;
+  /**
+   * D1 database binding (local / Cloudflare D1)
+   */
+  DB: D1Database;
 
 
   /**
